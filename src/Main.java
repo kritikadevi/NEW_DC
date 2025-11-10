@@ -1,5 +1,11 @@
+<<<<<<< HEAD
 
 import encoder.*;
+=======
+import utils.*;
+import encoder.*;
+
+>>>>>>> a980a5c568bbb936dbf9519e136df4b6b318b89c
 import java.util.*;
 import utils.*;
 import utils.Decoder.*;
@@ -70,19 +76,34 @@ public class Main {
                 System.exit(0);
         }
 
+<<<<<<< HEAD
         // Outputs
         System.out.println("\nDigital Data Stream: " + Arrays.toString(digitalData));
         System.out.println("Longest Palindrome: " + Utils.longestPalindrome(Arrays.toString(digitalData)));
 
+=======
+        StringBuilder sb = new StringBuilder();
+        for (int bit : digitalData) {
+            sb.append(bit);
+        }
+        String digitalDataString = sb.toString();
+        System.out.println("\nDigital Data Stream: " + Arrays.toString(digitalData));
+        System.out.println("Longest Palindrome: " + Utils.longestPalindrome(digitalDataString));
+>>>>>>> a980a5c568bbb936dbf9519e136df4b6b318b89c
         System.out.println("\nEncoded Signal: " + Arrays.toString(encoded));
 
         // Plot Encoded Waveform
         WaveformPlotter.displayWaveform(encoded, "Encoded Signal");
 
         System.out.print("\nDo you want to decode? (yes/no): ");
+<<<<<<< HEAD
         String decodeChoice = sc.next();
         if (decodeChoice.equalsIgnoreCase("yes") || decodeChoice.equalsIgnoreCase("y")) {
             int[] decoded = Decoder.decode(encoded, choice);
+=======
+        if (sc.next().equalsIgnoreCase("yes")) {
+            int[] decoded = encoder.Decoder.decode(encoded, choice);
+>>>>>>> a980a5c568bbb936dbf9519e136df4b6b318b89c
             System.out.println("Decoded Data: " + Arrays.toString(decoded));
 
             WaveformPlotter.displayWaveform(decoded, "Decoded Signal");
