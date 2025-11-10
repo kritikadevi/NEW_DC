@@ -1,4 +1,4 @@
-package utils;
+package utils.Decoder;
 
 public class Decoder {
 
@@ -15,7 +15,7 @@ public class Decoder {
 
     private static int[] decodeNRZL(int[] e) {
         int[] d = new int[e.length];
-        for (int i = 0; i < e.length; i++) d[i] = e[i] == 1 ? 1 : 0;
+        for (int i = 0; i < e.length; i++) d[i] = e[i] == 1 ? 0 : 1;
         return d;
     }
 
@@ -30,9 +30,20 @@ public class Decoder {
     }
 
     private static int[] decodeManchester(int[] e) {
+        if (e.length % 2 != 0) {
+            throw new IllegalArgumentException("Invalid Manchester encoded signal length");
+        }
         int[] d = new int[e.length / 2];
-        for (int i = 0; i < d.length; i++)
-            d[i] = e[2 * i] == 1 ? 1 : 0;
+        for (int i = 0; i < d.length; i++) {
+            // Check for valid Manchester pattern (1,-1 for 1 and -1,1 for 0)
+            if (e[2*i] == -1 && e[2*i + 1] == 1) { // low-to-high is 1
+                d[i] = 1;
+            } else if (e[2*i] == 1 && e[2*i + 1] == -1) { // high-to-low is 0
+                d[i] = 0;
+            } else {
+                throw new IllegalArgumentException("Invalid Manchester encoding at position " + i);
+            }
+        }
         return d;
     }
 
@@ -52,4 +63,3 @@ public class Decoder {
         return d;
     }
 }
-

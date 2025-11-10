@@ -2,6 +2,8 @@ package utils;
 
 public class Utils {
     public static String longestPalindrome(String s) {
+        if (s == null || s.length() == 0) return "";
+
         int start = 0, end = 0;
         for (int i = 0; i < s.length(); i++) {
             int len1 = expand(s, i, i);

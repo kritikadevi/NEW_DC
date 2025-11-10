@@ -2,9 +2,8 @@ package encoder;
 import java.util.*;
 
 public class PCM {
-
-    public static int[] performPCM() {
-        Scanner sc = new Scanner(System.in);
+    public static int[] performPCM(Scanner sc) {
+        
         System.out.print("Enter number of samples: ");
         int n = sc.nextInt();
         double[] samples = new double[n];
@@ -22,8 +21,7 @@ public class PCM {
         return binaryStream;
     }
 
-    public static int[] performDeltaModulation() {
-        Scanner sc = new Scanner(System.in);
+    public static int[] performDeltaModulation(Scanner sc) {
         System.out.print("Enter number of samples: ");
         int n = sc.nextInt();
         double[] samples = new double[n];

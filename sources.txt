@@ -1,0 +1,15 @@
+C:\Users\Kritika\OneDrive\Desktop\DC-assignment\src\Main.java
+C:\Users\Kritika\OneDrive\Desktop\DC-assignment\src\encoder\LineEncoder.java
+C:\Users\Kritika\OneDrive\Desktop\DC-assignment\src\encoder\PCM.java
+C:\Users\Kritika\OneDrive\Desktop\DC-assignment\src\encoder\Scrambler.java
+C:\Users\Kritika\OneDrive\Desktop\DC-assignment\src\utils\SignalIO.java
+C:\Users\Kritika\OneDrive\Desktop\DC-assignment\src\utils\Utils.java
+C:\Users\Kritika\OneDrive\Desktop\DC-assignment\src\utils\WaveformPlotter.java
+C:\Users\Kritika\OneDrive\Desktop\DC-assignment\src\utils\Decoder\Decoder.java
+
+
+
+
+
+
+javac Main.java encoder/*.java utils/*.java utils/Decoder/*.java; java Main
